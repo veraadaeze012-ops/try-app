@@ -1,0 +1,47 @@
+# netlify.toml
+# Drop this file in the ROOT of your Try project repo (same folder as index.html).
+
+[build]
+  # If you have a build step (e.g. npm run build), put it here.
+  # For a plain HTML app with no build, leave command empty.
+  command   = ""
+  publish   = "."                        # serve files from root
+  functions = "netlify/functions"        # where your functions live
+
+[functions]
+  node_bundler = "esbuild"               # fast bundling; handles require() correctly
+  included_files = ["netlify/functions/_firebase.js", "netlify/functions/_helpers.js"]
+
+# ── Redirect API calls to Functions ──────────────────────────────────────────
+# These make the URLs cleaner: /api/leaderboard → /.netlify/functions/leaderboard
+
+[[redirects]]
+  from   = "/api/leaderboard"
+  to     = "/.netlify/functions/leaderboard"
+  status = 200
+
+[[redirects]]
+  from   = "/api/sync-progress"
+  to     = "/.netlify/functions/sync-progress"
+  status = 200
+
+[[redirects]]
+  from   = "/api/admin/users"
+  to     = "/.netlify/functions/admin-users"
+  status = 200
+
+[[redirects]]
+  from   = "/api/admin/user-action"
+  to     = "/.netlify/functions/admin-user-action"
+  status = 200
+
+[[redirects]]
+  from   = "/api/verify-payment"
+  to     = "/.netlify/functions/verify-payment"
+  status = 200
+
+# ── SPA fallback ─────────────────────────────────────────────────────────────
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

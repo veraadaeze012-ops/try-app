@@ -1,0 +1,9 @@
+{
+  "name": "try-backend",
+  "version": "1.0.0",
+  "description": "Netlify Functions backend for Try robotics learning platform",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}
